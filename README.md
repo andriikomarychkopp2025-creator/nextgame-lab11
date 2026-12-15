@@ -45,7 +45,8 @@ HTML5, Tailwind CSS (Play CDN), власні стилі CSS, JavaScript (Vanilla
 
 ## Live Demo
 
-- Vercel: _додати посилання після деплою ЛР №11_
+- Vercel: https://nextgame-lab11.vercel.app
+- GitHub: https://github.com/andriikomarychkopp2025-creator/nextgame-lab11
 
 ## Автор
 
