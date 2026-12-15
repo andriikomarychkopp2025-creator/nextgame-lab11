@@ -15,10 +15,11 @@
 	<script src="js/theme.js"></script>
 	<script src="https://cdn.tailwindcss.com"></script>
 	<script src="js/tailwind.config.js"></script>
-	<!-- ЛР10: CSS плагінів через CDN (jsDelivr) — у <head>, щоб не було FOUC -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+	<!-- ЛР10: CSS плагінів через CDN (jsDelivr) — у <head>, щоб не було FOUC.
+	     ЛР11: точні версії + integrity (SRI): якщо файл на CDN підмінять, браузер його не виконає. -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css" integrity="sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE61bBGt+zo/My0AJ+ojVmUSb" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
 	<!-- Власні стилі після плагінів, щоб перевизначати їх -->
 	<link rel="stylesheet" href="css/style.css">
 </head>
@@ -329,11 +330,12 @@
 						</div>
 					</form>
 
-					<!-- Результат: оновлюється одразу при кожній зміні; aria-live — скрінрідер озвучить новий підсумок -->
-					<div data-pt="result" aria-live="polite" class="flex flex-col border border-line bg-surface">
+					<!-- Результат: оновлюється одразу при кожній зміні -->
+					<div data-pt="result" class="flex flex-col border border-line bg-surface">
 						<img data-pt="cover" src="assets/images/games/the-witcher-3-wild-hunt.jpg" alt="" width="460" height="215" class="aspect-[460/215] max-h-56 w-full border-b border-line object-cover">
 						<div class="flex flex-auto flex-col gap-5 p-5 sm:p-6">
-							<div>
+							<!-- aria-live лише на підсумку: скрінрідер озвучує короткий результат, а не всю картку -->
+							<div aria-live="polite" aria-atomic="true">
 								<p class="text-sm leading-5 text-muted">Пройдеш приблизно за</p>
 								<p data-pt="duration" class="mt-1 text-[40px] font-bold leading-[1.1] text-ink md:text-5xl">—</p>
 								<p data-pt="finish" class="mt-2 text-base leading-6 text-subtle">—</p>
@@ -406,10 +408,10 @@
 	</footer>
 
 	<!-- ЛР10: JS плагінів через CDN — перед </body>, щоб не блокувати розбір HTML -->
-	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js" integrity="sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
 	<script src="js/main.js"></script>
 	<!-- Ініціалізація плагінів (після самих бібліотек) -->
 	<script src="js/plugins.js"></script>
