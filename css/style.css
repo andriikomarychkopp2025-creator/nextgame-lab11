@@ -1,0 +1,344 @@
+/* NextGame — власні стилі.
+   Усі сторінки зверстані класами Tailwind (кольори — у js/tailwind.config.js).
+   Тут лишився тільки hero головної сторінки: псевдоелемент ::after,
+   mask-image і градієнти, які незручно писати класами. */
+
+/* ===== Теми: кольори як RGB-трійки =====
+   Tailwind читає їх через js/tailwind.config.js (rgb(var(--ng-…) / alpha)).
+   Темна тема — основна; світла вмикається атрибутом data-theme="light" на <html>
+   (його ставить js/theme.js / перемикач у шапці). */
+
+:root {
+	color-scheme: dark;
+	--ng-page: 20 18 26;          /* #14121A */
+	--ng-chrome: 14 12 18;        /* #0E0C12 */
+	--ng-surface: 27 29 54;       /* #1B1D36 */
+	--ng-raised: 36 39 71;        /* #242747 */
+	--ng-line: 111 114 150;       /* #6F7296 */
+	--ng-line-soft: 74 76 106;    /* #4A4C6A */
+	--ng-track: 58 61 92;         /* #3A3D5C */
+	--ng-ink: 244 244 246;        /* #F4F4F6 */
+	--ng-subtle: 201 202 224;     /* #C9CAE0 */
+	--ng-muted: 147 149 178;      /* #9395B2 */
+	--ng-primary: 104 70 229;     /* #6846E5 */
+	--ng-primary-dark: 88 53 212; /* #5835D4 */
+	--ng-brand: 124 92 255;       /* #7C5CFF */
+	--ng-brand-soft: 150 128 255; /* #9680FF */
+	--ng-accent: 0 205 184;       /* #00CDB8 */
+	--ng-accent-bright: 0 229 195; /* #00E5C3 */
+	--ng-danger: 255 59 131;      /* #FF3B83 */
+	--ng-warning: 255 184 0;      /* #FFB800 */
+}
+
+/* Світла тема: контраст тексту ≥ 4,5:1, рамок і фокусу ≥ 3:1 на білому фоні */
+:root[data-theme="light"] {
+	color-scheme: light;
+	--ng-page: 241 241 247;       /* #F1F1F7 */
+	--ng-chrome: 255 255 255;     /* #FFFFFF */
+	--ng-surface: 255 255 255;    /* #FFFFFF */
+	--ng-raised: 234 234 243;     /* #EAEAF3 */
+	--ng-line: 134 136 164;       /* #8688A4 */
+	--ng-line-soft: 200 201 218;  /* #C8C9DA */
+	--ng-track: 200 201 218;      /* #C8C9DA */
+	--ng-ink: 22 20 31;           /* #16141F */
+	--ng-subtle: 52 54 82;        /* #343652 */
+	--ng-muted: 88 90 118;        /* #585A76 */
+	--ng-primary: 104 70 229;     /* #6846E5 */
+	--ng-primary-dark: 88 53 212; /* #5835D4 */
+	--ng-brand: 104 70 229;       /* #6846E5 */
+	--ng-brand-soft: 88 56 212;   /* #5838D4 */
+	--ng-accent: 0 137 123;       /* #00897B */
+	--ng-accent-bright: 0 121 107; /* #00796B */
+	--ng-danger: 206 24 92;       /* #CE185C */
+	--ng-warning: 176 122 0;      /* #B07A00 */
+}
+
+:root {
+	/* Colors (hero) — беруться з поточної теми */
+	--color-surface: rgb(var(--ng-surface));
+	--color-border: rgb(var(--ng-line-soft));
+	--color-accent: rgb(var(--ng-accent-bright));
+	--color-text-muted: rgb(var(--ng-muted));
+	--color-text-subtle: rgb(var(--ng-muted));
+
+	/* Typography */
+	--font-size-sm: 13px;
+	--font-size-lg: 16px;
+	--font-size-xl: 18px;
+	--font-size-h1: 44px;
+
+	/* Spacing (кратні 4/8) */
+	--spacing-xs: 6px;
+	--spacing-sm: 8px;
+	--spacing-compact: 12px;
+	--spacing-md: 16px;
+	--spacing-content: 24px;
+	--spacing-lg: 32px;
+	--spacing-xl: 64px;
+	--spacing-2xl: 96px;
+
+	/* Border */
+	--border-width: 1px;
+
+	/* Border radius */
+	--radius-sm: 6px;
+
+	/* Sizes */
+	--page-max-width: 1440px;
+
+	/* Media (ЛР7): вбудовані відео й карта; Tailwind читає їх як aspect-[var(--media-ratio)] */
+	--media-ratio: 16 / 9;
+	--map-ratio: 4 / 3;
+
+	/* Assets (шлях відносно css/style.css) */
+	--hero-image: url("../assets/images/hero-bg.webp");
+}
+
+/* ===== Базові стилі ===== */
+
+/* box-sizing, скидання відступів і img { display: block } дає Preflight від Tailwind,
+   а фон, шрифт і «липкий» підвал задано класами на <body>. */
+
+/* ===== Hero ===== */
+
+.hero {
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	max-width: var(--page-max-width);
+	margin-inline: auto;
+	overflow: hidden;
+}
+
+/* Фонове зображення займає праву частину секції й плавно зникає зліва. */
+.hero::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: min(58%, 100% - 600px);
+	background: var(--hero-image) right center / cover no-repeat;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+	mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+}
+
+.hero__container {
+	padding-block: var(--spacing-xl) var(--spacing-2xl);
+}
+
+.hero__content {
+	max-width: 540px;
+}
+
+.hero__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spacing-xs);
+	margin: 0 0 var(--spacing-content);
+	padding: 7px var(--spacing-compact);
+	font-size: var(--font-size-sm);
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--color-accent);
+	background: var(--color-surface);
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-sm);
+}
+
+.hero__badge-icon {
+	font-size: 12px;
+	line-height: 1;
+}
+
+.hero__title {
+	margin: 0 0 20px;
+	font-size: var(--font-size-h1);
+	font-weight: 700;
+	line-height: 1.18;
+	letter-spacing: -0.01em;
+}
+
+.hero__description {
+	max-width: 520px;
+	margin: 0 0 var(--spacing-lg);
+	font-size: var(--font-size-xl);
+	line-height: 1.55;
+	color: var(--color-text-muted);
+}
+
+.hero__benefits {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing-sm) var(--spacing-md);
+	margin: var(--spacing-content) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hero__benefit {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-subtle);
+}
+
+/* Галочка декоративна: після «/» — порожній текст для скрінрідерів. */
+.hero__benefit::before {
+	content: "✓";
+	content: "✓" / "";
+	margin-right: var(--spacing-xs);
+}
+
+/* ===== Адаптив hero ===== */
+
+/* Широкі екрани та зменшений масштаб: секція обмежена 1440px,
+   тож розмиваємо всі краї картинки, щоб не було видно її прямокутника. */
+@media (min-width: 1441px) {
+	.hero::after {
+		-webkit-mask-image:
+			linear-gradient(90deg, transparent 0%, #000 30%, #000 80%, transparent 100%),
+			linear-gradient(180deg, transparent 0%, #000 15%, #000 80%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-image:
+			linear-gradient(90deg, transparent 0%, #000 30%, #000 80%, transparent 100%),
+			linear-gradient(180deg, transparent 0%, #000 15%, #000 80%, transparent 100%);
+		mask-composite: intersect;
+	}
+}
+
+/* Планшет: картинка переходить під текст. */
+@media (max-width: 1100px) {
+	.hero__container {
+		padding-bottom: 0;
+	}
+
+	.hero__content {
+		max-width: 640px;
+	}
+
+	.hero::after {
+		position: relative;
+		z-index: auto;
+		display: block;
+		width: min(100%, 760px);
+		margin-inline: auto;
+		aspect-ratio: 16 / 10;
+		-webkit-mask-image: radial-gradient(ellipse at center, #000 50%, transparent 72%);
+		mask-image: radial-gradient(ellipse at center, #000 50%, transparent 72%);
+	}
+}
+
+/* Мобільний: менший заголовок і опис. */
+@media (max-width: 768px) {
+	.hero__container {
+		padding-top: var(--spacing-lg);
+	}
+
+	.hero__title {
+		font-size: 32px;
+	}
+
+	.hero__description {
+		font-size: var(--font-size-lg);
+	}
+}
+
+/* ===== ЛР10: плагіни ===== */
+
+/* Typed.js: змінна частина заголовка — в акцентному кольорі.
+   Курсор додає сам Typed.js (.typed-cursor). */
+.hero__typed {
+	/* Окремий рядок: текст друкується і стирається лише в межах цього рядка,
+	   тож решта заголовка не стрибає між рядками. min-height тримає висоту, коли рядок порожній. */
+	display: block;
+	min-height: 1.18em;
+	color: rgb(var(--ng-brand-soft));
+	white-space: nowrap;
+}
+
+.hero__typed .typed-cursor {
+	font-weight: 400;
+	color: var(--color-accent);
+}
+
+/* Swiper: картки однакової висоти (за замовчуванням .swiper-slide має height: 100%) */
+.popular-swiper .swiper-slide {
+	height: auto;
+}
+
+/* Swiper: крапки пагінації в кольорах NextGame через CSS-змінні плагіна */
+.popular-pagination {
+	--swiper-pagination-color: rgb(var(--ng-brand-soft));
+	--swiper-pagination-bullet-inactive-color: rgb(var(--ng-line));
+	--swiper-pagination-bullet-inactive-opacity: 1;
+	--swiper-pagination-bullet-size: 10px;
+	--swiper-pagination-bullet-horizontal-gap: 6px;
+}
+
+/* Активна крапка — витягнута «пігулка» */
+.popular-pagination .swiper-pagination-bullet {
+	transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.popular-pagination .swiper-pagination-bullet-active {
+	width: 28px;
+	border-radius: 5px;
+}
+
+.popular-pagination .swiper-pagination-bullet:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+/* Fancybox: акцентний колір кнопок і рамки мініатюри */
+.fancybox__container {
+	--fancybox-accent-color: rgb(var(--ng-brand));
+}
+
+/* ===== Перемикач теми в шапці =====
+   У темній темі показуємо сонце (перейти на світлу), у світлій — місяць. */
+.theme-toggle__moon {
+	display: none;
+}
+
+:root[data-theme="light"] .theme-toggle__sun {
+	display: none;
+}
+
+:root[data-theme="light"] .theme-toggle__moon {
+	display: block;
+}
+
+/* ===== Анімація геймпада в hero =====
+   Геймпад — частина картинки hero-bg.webp, яка є псевдоелементом .hero::after,
+   тому анімуємо картинку цілком: вона повільно «пливе» вгору-вниз, а неон «дихає».
+   scale(1.03) — невеликий запас, щоб під час руху не було видно країв картинки.
+   Зсув за мишкою задає js/main.js через змінні --hero-shift-x / --hero-shift-y
+   (окрема властивість translate, щоб не конфліктувати з transform в анімації). */
+.hero::after {
+	translate: var(--hero-shift-x, 0px) var(--hero-shift-y, 0px);
+	transition: translate 0.6s ease-out;
+	animation:
+		hero-float 7s ease-in-out infinite,
+		hero-glow 4s ease-in-out infinite;
+	will-change: transform, filter;
+}
+
+@keyframes hero-float {
+	0%, 100% { transform: translateY(0) scale(1.03); }
+	50% { transform: translateY(-8px) scale(1.03); }
+}
+
+@keyframes hero-glow {
+	0%, 100% { filter: brightness(1) saturate(1); }
+	50% { filter: brightness(1.1) saturate(1.15); }
+}
+
+/* Хто вимкнув анімації в системі — картинка стоїть на місці */
+@media (prefers-reduced-motion: reduce) {
+	.hero::after {
+		animation: none;
+		translate: none;
+		transition: none;
+	}
+}

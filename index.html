@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#0E0C12">
+	<title>У що зіграти? Автоматичний підбір ігор — NextGame</title>
+	<meta name="description" content="Не знаєш, у що зіграти? Пройди квіз за 60 секунд та отримай ідеальну гру під свій час, бюджет і платформу. Спробуй безкоштовно на NextGame!">
+	<link rel="icon" href="assets/images/logo-icon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+	<!-- Tailwind CSS (Play CDN) + дизайн-токени NextGame -->
+	<!-- Тема (темна/світла): ставиться до першого малювання, щоб не було спалаху -->
+	<script src="js/theme.js"></script>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script src="js/tailwind.config.js"></script>
+	<!-- ЛР10: CSS плагінів через CDN (jsDelivr) — у <head>, щоб не було FOUC -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+	<!-- Власні стилі після плагінів, щоб перевизначати їх -->
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
+	<!-- ===== Шапка ===== -->
+	<header class="border-b border-line bg-chrome">
+		<div class="mx-auto flex w-full max-w-[1248px] flex-wrap items-center justify-between gap-x-8 px-6 py-3 lg:min-h-[88px] lg:flex-nowrap lg:py-4">
+			<a href="index.html" aria-label="NextGame — на головну" class="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">
+				<img src="assets/images/logo-icon.svg" alt="" width="48" height="28" class="h-7 w-auto"><span class="text-xl font-bold leading-[29px] text-brand sm:text-2xl">NextGame</span>
+			</a>
+
+			<!-- Гамбургер (до lg) -->
+			<button id="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-menu" class="group inline-flex size-11 items-center justify-center rounded-lg text-ink transition-colors duration-200 hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:hidden">
+				<svg class="size-6 group-aria-expanded:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+				<svg class="hidden size-6 group-aria-expanded:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+			</button>
+
+			<!-- Меню: на мобільному розкривається під шапкою, від lg — у рядок -->
+			<div id="main-menu" class="hidden w-full pb-2 pt-3 lg:flex lg:w-auto lg:flex-1 lg:items-center lg:gap-8 lg:p-0">
+				<nav aria-label="Головне меню" class="lg:mx-auto">
+					<ul class="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-8">
+					<li>
+						<a href="index.html" aria-current="page" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] font-semibold leading-[18px] text-ink underline decoration-[1.5px] underline-offset-[5px] transition-colors duration-200 hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
+							<img src="assets/icons/icon-home.svg" alt="" width="18" height="18" class="size-[18px] shrink-0">Головна
+						</a>
+					</li>
+					<li>
+						<a href="how-it-works.html" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
+							<img src="assets/icons/icon-how-it-works.svg" alt="" width="18" height="18" class="size-[18px] shrink-0">Як це працює
+						</a>
+					</li>
+					<li>
+						<a href="catalog.html" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
+							<img src="assets/icons/icon-catalog.svg" alt="" width="18" height="18" class="size-[18px] shrink-0">Каталог
+						</a>
+					</li>
+					<li>
+						<a href="about.html" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
+							<img src="assets/icons/icon-about.svg" alt="" width="18" height="18" class="size-[18px] shrink-0">Про нас
+						</a>
+					</li>
+					<li>
+						<!-- Перемикач теми: темна (основна) ↔ світла; логіка в js/main.js, вибір зберігається в localStorage -->
+						<button type="button" data-theme-toggle title="Світла тема" class="flex min-h-11 w-full items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-raised hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:size-11 lg:justify-center lg:px-0">
+							<svg class="theme-toggle__sun size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+							<svg class="theme-toggle__moon size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+							<span data-theme-label class="lg:sr-only">Світла тема</span>
+						</button>
+					</li>
+					</ul>
+				</nav>
+			<a href="quiz-1.html" class="group mt-3 flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-md border border-primary px-[18px] py-3 text-sm font-semibold leading-5 text-brand-soft transition-colors duration-200 hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:mt-0 lg:inline-flex lg:w-auto">
+				<img src="assets/icons/icon-gamepad.svg" alt="" width="18" height="18" class="size-[18px] shrink-0 group-hover:hidden">
+				<img src="assets/icons/icon-gamepad-white.svg" alt="" width="18" height="18" class="hidden size-[18px] shrink-0 group-hover:block">
+				Підібрати гру
+			</a>
+			</div>
+		</div>
+	</header>
+
+	<!-- ===== Головний екран ===== -->
+	<main class="flex flex-1 flex-col justify-center">
+		<!-- Декоративний фон hero-bg.webp підключено в CSS, бо він не несе змісту. -->
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="hero__container mx-auto w-full max-w-[1248px] px-6">
+				<div class="hero__content" data-aos="fade-up">
+					<!-- Текстовий бейдж подано як абзац. -->
+					<p class="hero__badge">
+						<span class="hero__badge-icon" aria-hidden="true">⏱️</span>
+						Пошук гри за &lt;60 секунд
+					</p>
+
+					<!-- ЛР10: Typed.js друкує змінну частину заголовка.
+					     Скрінрідер читає повний текст із sr-only, анімований рядок від нього приховано. -->
+					<h1 class="hero__title" id="hero-title">
+						<span class="sr-only">Знайди ідеальну гру на вечір, для компанії чи на вихідні за 60 секунд</span>
+						<span aria-hidden="true">Знайди ідеальну гру <span class="hero__typed"><span id="typed-text">на вечір</span></span> за 60 секунд</span>
+					</h1>
+
+					<p class="hero__description">Один інтерактивний квіз замість сотень невідповідних рекомендацій. Враховуємо твої інтереси — від жанру до бюджету.</p>
+
+					<!-- CTA-кнопка з етапу 5 (Tailwind Play) -->
+					<a href="quiz-1.html" class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-5 py-4 sm:px-8 text-base font-semibold leading-[1.4] text-white shadow-lg shadow-violet-500/30 transition duration-300 hover:bg-brand active:scale-[0.98] active:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:w-auto">Підібрати гру за 60 секунд</a>
+
+					<!-- Переваги оформлено ненумерованим списком, галочки додає CSS. -->
+					<ul class="hero__benefits">
+						<li class="hero__benefit">Без реєстрації</li>
+						<li class="hero__benefit">100% безкоштовно</li>
+						<li class="hero__benefit">Дані з Steam API</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== ЛР10: «Популярні ігри» — слайдер Swiper + галерея Fancybox ===== -->
+		<section class="popular pb-16 pt-10 md:pb-24" aria-labelledby="popular-title">
+			<div class="mx-auto w-full max-w-[1248px] px-6">
+				<div class="mb-8 flex flex-wrap items-end justify-between gap-6" data-aos="fade-up">
+					<div class="max-w-[640px]">
+						<h2 id="popular-title" class="text-[28px] font-bold leading-[1.2] text-ink md:text-[32px]">Популярні ігри</h2>
+						<p class="mt-3 text-base leading-6 text-muted">Ігри, які найчастіше потрапляють у результати квізу. Натисни на обкладинку, щоб переглянути її на весь екран.</p>
+					</div>
+					<div class="flex items-center gap-3">
+						<a href="catalog.html" class="mr-2 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-brand-soft transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Увесь каталог</a>
+						<button type="button" class="popular-prev inline-flex size-11 items-center justify-center border border-line bg-surface text-ink transition-colors duration-200 hover:border-brand-soft hover:text-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">
+							<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+						</button>
+						<button type="button" class="popular-next inline-flex size-11 items-center justify-center border border-line bg-surface text-ink transition-colors duration-200 hover:border-brand-soft hover:text-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">
+							<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+						</button>
+					</div>
+				</div>
+
+				<div data-aos="fade-up" data-aos-delay="100">
+					<!-- Структура, яку вимагає Swiper: .swiper > .swiper-wrapper > .swiper-slide -->
+					<div class="swiper popular-swiper">
+						<div class="swiper-wrapper">
+						<article class="swiper-slide">
+							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+								<a href="assets/images/games/god-of-war-ragnarok.jpg" data-fancybox="popular-games" data-caption="God of War Ragnarök — Екшн-пригода · ~26 год · 1 699 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/god-of-war-ragnarok.jpg" alt="Обкладинка гри God of War Ragnarök" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">God of War Ragnarök</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Екшн-пригода · ~26 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS4 · PS5</p>
+									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 699 ₴</p>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+								<a href="assets/images/games/grand-theft-auto-5.jpg" data-fancybox="popular-games" data-caption="Grand Theft Auto V — Екшн у відкритому світі · ~31 год · 1 349 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/grand-theft-auto-5.jpg" alt="Обкладинка гри Grand Theft Auto V" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Grand Theft Auto V</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Екшн у відкритому світі · ~31 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</p>
+									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 349 ₴</p>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+								<a href="assets/images/games/resident-evil-4-remake.jpg" data-fancybox="popular-games" data-caption="Resident Evil 4 — Хорор на виживання · ~16 год · 1 200 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/resident-evil-4-remake.jpg" alt="Обкладинка гри Resident Evil 4" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Resident Evil 4</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Хорор на виживання · ~16 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox Series</p>
+									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 200 ₴</p>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+								<a href="assets/images/games/the-witcher-3-wild-hunt.jpg" data-fancybox="popular-games" data-caption="The Witcher 3: Wild Hunt — RPG · ~52 год · 1 349 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/the-witcher-3-wild-hunt.jpg" alt="Обкладинка гри The Witcher 3: Wild Hunt" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">The Witcher 3: Wild Hunt</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">RPG · ~52 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS · Xbox · Switch</p>
+									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 349 ₴</p>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+								<a href="assets/images/games/dying-light-the-beast.jpg" data-fancybox="popular-games" data-caption="Dying Light: The Beast — Зомбі-екшн · ~19 год · 1 599 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/dying-light-the-beast.jpg" alt="Обкладинка гри Dying Light: The Beast" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Dying Light: The Beast</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Зомбі-екшн · ~19 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</p>
+									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 599 ₴</p>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+								<a href="assets/images/games/need-for-speed-most-wanted.jpg" data-fancybox="popular-games" data-caption="Need for Speed: Most Wanted — Перегони · ~20 год · 699 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/need-for-speed-most-wanted.jpg" alt="Обкладинка гри Need for Speed: Most Wanted" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Need for Speed: Most Wanted</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Перегони · ~20 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS3 · Xbox 360</p>
+									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">699 ₴</p>
+								</div>
+							</div>
+						</article>
+						</div>
+					</div>
+					<div class="popular-pagination mt-8 flex justify-center"></div>
+				</div>
+			</div>
+		</section>
+		<!-- ===== ЛР11: віджет «Коли я пройду гру?» =====
+		     Логіка — у js/widget.js. Віджет знаходить свої поля через data-pt="…" всередині
+		     [data-playtime-widget], тому на сторінці може бути кілька його копій.
+		     id потрібні лише для зв'язку <label for> з полями і мають бути унікальними. -->
+		<section class="playtime pb-16 md:pb-24" aria-labelledby="playtime-title">
+			<div class="mx-auto w-full max-w-[1248px] px-6">
+				<div class="mb-8 max-w-[640px]" data-aos="fade-up">
+					<h2 id="playtime-title" class="text-[28px] font-bold leading-[1.2] text-ink md:text-[32px]">Коли я пройду гру?</h2>
+					<p class="mt-3 text-base leading-6 text-muted">Обери гру і скажи, скільки часу маєш на ігри. Ми порахуємо, скільки тижнів займе проходження і коли приблизно побачиш фінальні титри.</p>
+				</div>
+
+				<div data-playtime-widget class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" data-aos="fade-up" data-aos-delay="100">
+					<!-- Форма: novalidate — повідомлення про помилки показує наш JS, а не браузер -->
+					<form data-pt="form" novalidate class="flex flex-col gap-5 border border-line bg-surface p-5 sm:p-6">
+						<!-- 1. Гра: поле пошуку з випадним списком (combobox).
+						     Пишеш частину назви (gta 5, відьмак, ragnarok) — список фільтрується; обрати можна мишкою
+						     або стрілками ↑↓ і Enter, Esc — закрити. Дані гри — в data-атрибутах пунктів <li>. -->
+						<div class="flex flex-col gap-2">
+							<label for="pt-game" class="text-sm font-semibold leading-5 text-ink">Гра</label>
+							<div class="relative">
+								<input id="pt-game" name="game" data-pt="game" type="text" role="combobox" aria-expanded="false" aria-controls="pt-game-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Почни вводити назву: gta, відьмак…" value="The Witcher 3: Wild Hunt" class="h-12 w-full border border-line bg-raised pl-10 pr-10 text-base text-ink placeholder:text-muted placeholder:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
+								<svg class="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+								<svg class="pointer-events-none absolute right-3 top-1/2 size-[18px] -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+								<ul id="pt-game-list" data-pt="game-list" role="listbox" aria-label="Ігри" class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-72 overflow-y-auto border border-line bg-surface py-1 shadow-xl shadow-black/30">
+								<li role="option" data-value="witcher-3" data-title="The Witcher 3: Wild Hunt" data-hours="52" data-cover="assets/images/games/the-witcher-3-wild-hunt.jpg" data-aliases="the witcher 3 wild hunt відьмак дикий гін ведьмак witcher" aria-selected="true" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/the-witcher-3-wild-hunt.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+									<span class="flex-auto">The Witcher 3: Wild Hunt</span><span class="shrink-0 text-xs text-muted">~52 год</span>
+								</li>
+								<li role="option" data-value="gta-5" data-title="Grand Theft Auto V" data-hours="31" data-cover="assets/images/games/grand-theft-auto-5.jpg" data-aliases="grand theft auto v gta 5 gta v гта" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/grand-theft-auto-5.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+									<span class="flex-auto">Grand Theft Auto V</span><span class="shrink-0 text-xs text-muted">~31 год</span>
+								</li>
+								<li role="option" data-value="god-of-war-ragnarok" data-title="God of War Ragnarök" data-hours="26" data-cover="assets/images/games/god-of-war-ragnarok.jpg" data-aliases="god of war ragnarok gow бог війни" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/god-of-war-ragnarok.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+									<span class="flex-auto">God of War Ragnarök</span><span class="shrink-0 text-xs text-muted">~26 год</span>
+								</li>
+								<li role="option" data-value="nfs-most-wanted" data-title="Need for Speed: Most Wanted" data-hours="20" data-cover="assets/images/games/need-for-speed-most-wanted.jpg" data-aliases="need for speed most wanted nfs mw" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/need-for-speed-most-wanted.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+									<span class="flex-auto">Need for Speed: Most Wanted</span><span class="shrink-0 text-xs text-muted">~20 год</span>
+								</li>
+								<li role="option" data-value="dying-light-the-beast" data-title="Dying Light: The Beast" data-hours="19" data-cover="assets/images/games/dying-light-the-beast.jpg" data-aliases="dying light the beast dl даїнг лайт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/dying-light-the-beast.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+									<span class="flex-auto">Dying Light: The Beast</span><span class="shrink-0 text-xs text-muted">~19 год</span>
+								</li>
+								<li role="option" data-value="resident-evil-4" data-title="Resident Evil 4" data-hours="16" data-cover="assets/images/games/resident-evil-4-remake.jpg" data-aliases="resident evil 4 re4 re 4 резидент" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/resident-evil-4-remake.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+									<span class="flex-auto">Resident Evil 4</span><span class="shrink-0 text-xs text-muted">~16 год</span>
+								</li>
+								<li data-pt="game-empty" class="hidden px-3 py-2 text-sm leading-5 text-muted">Нічого не знайдено — обери «Інша гра» нижче</li>
+								<li role="option" data-value="custom" data-title="Інша гра" data-aliases="інша своя інше other custom" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft border-t border-line-soft">
+									<span class="flex size-[22px] w-[46px] shrink-0 items-center justify-center text-base text-brand-soft" aria-hidden="true">+</span>
+									<span class="flex-auto">Інша гра — вкажу тривалість сам(а)</span>
+								</li>
+								</ul>
+							</div>
+							<p class="text-xs leading-[18px] text-muted">Тривалість — основний сюжет за даними HowLongToBeat.</p>
+						</div>
+
+						<!-- 1а. Тривалість своєї гри (показується лише для «Інша гра») -->
+						<div data-pt="custom-row" class="hidden flex-col gap-2">
+							<label for="pt-custom-hours" class="text-sm font-semibold leading-5 text-ink">Тривалість гри, годин</label>
+							<input id="pt-custom-hours" name="customHours" data-pt="custom-hours" type="number" inputmode="decimal" min="1" max="500" step="0.5" value="40" aria-describedby="pt-custom-hours-error" class="h-12 w-full border border-line bg-raised px-3 text-base text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
+							<p id="pt-custom-hours-error" data-pt="custom-hours-error" class="hidden text-sm leading-5 text-danger"></p>
+						</div>
+
+						<!-- 2. Годин на день -->
+						<div class="flex flex-col gap-2">
+							<label for="pt-hours" class="text-sm font-semibold leading-5 text-ink">Скільки годин на день граєш</label>
+							<input id="pt-hours" name="hoursPerDay" data-pt="hours" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="2" required aria-describedby="pt-hours-error" class="h-12 w-full border border-line bg-raised px-3 text-base text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
+							<p id="pt-hours-error" data-pt="hours-error" class="hidden text-sm leading-5 text-danger"></p>
+						</div>
+
+						<!-- 3. Днів на тиждень -->
+						<div class="flex flex-col gap-2">
+							<div class="flex items-center justify-between gap-4">
+								<label for="pt-days" class="text-sm font-semibold leading-5 text-ink">Ігрових днів на тиждень</label>
+								<output for="pt-days" data-pt="days-value" class="text-sm font-semibold leading-5 text-brand-soft">5 днів</output>
+							</div>
+							<input id="pt-days" name="daysPerWeek" data-pt="days" type="range" min="1" max="7" step="1" value="5" class="h-11 w-full cursor-pointer accent-[rgb(var(--ng-brand))]">
+							<div class="flex justify-between text-xs leading-4 text-muted" aria-hidden="true"><span>1</span><span>7</span></div>
+						</div>
+
+						<!-- 4. Прапорці -->
+						<fieldset class="flex flex-col gap-3">
+							<legend class="sr-only">Додаткові умови</legend>
+							<label class="flex min-h-6 cursor-pointer items-start gap-2.5 text-sm leading-5 text-muted">
+								<input data-pt="completionist" name="completionist" type="checkbox" class="mt-0.5 size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">
+								<span><span class="font-semibold text-ink">Проходжу на 100%</span> — побічні квести, колекції, досягнення (час ×2)</span>
+							</label>
+							<label class="flex min-h-6 cursor-pointer items-start gap-2.5 text-sm leading-5 text-muted">
+								<input data-pt="started" name="started" type="checkbox" class="mt-0.5 size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">
+								<span><span class="font-semibold text-ink">Я вже почав(-ла)</span> — врахувати зіграні години</span>
+							</label>
+						</fieldset>
+
+						<!-- 4а. Вже зіграно (показується, коли стоїть «Я вже почав») -->
+						<div data-pt="played-row" class="hidden flex-col gap-2">
+							<label for="pt-played" class="text-sm font-semibold leading-5 text-ink">Вже зіграно, годин</label>
+							<input id="pt-played" name="playedHours" data-pt="played" type="number" inputmode="decimal" min="0" max="2000" step="0.5" value="0" aria-describedby="pt-played-error" class="h-12 w-full border border-line bg-raised px-3 text-base text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
+							<p id="pt-played-error" data-pt="played-error" class="hidden text-sm leading-5 text-danger"></p>
+						</div>
+					</form>
+
+					<!-- Результат: оновлюється одразу при кожній зміні; aria-live — скрінрідер озвучить новий підсумок -->
+					<div data-pt="result" aria-live="polite" class="flex flex-col border border-line bg-surface">
+						<img data-pt="cover" src="assets/images/games/the-witcher-3-wild-hunt.jpg" alt="" width="460" height="215" class="aspect-[460/215] max-h-56 w-full border-b border-line object-cover">
+						<div class="flex flex-auto flex-col gap-5 p-5 sm:p-6">
+							<div>
+								<p class="text-sm leading-5 text-muted">Пройдеш приблизно за</p>
+								<p data-pt="duration" class="mt-1 text-[40px] font-bold leading-[1.1] text-ink md:text-5xl">—</p>
+								<p data-pt="finish" class="mt-2 text-base leading-6 text-subtle">—</p>
+							</div>
+
+							<dl class="grid grid-cols-1 gap-3 min-[400px]:grid-cols-3">
+								<div class="border border-line-soft bg-raised p-3">
+									<dt class="text-xs leading-4 text-muted">Залишилось</dt>
+									<dd data-pt="left" class="mt-1 text-lg font-semibold leading-6 text-ink">—</dd>
+								</div>
+								<div class="border border-line-soft bg-raised p-3">
+									<dt class="text-xs leading-4 text-muted">Ігрових днів</dt>
+									<dd data-pt="sessions" class="mt-1 text-lg font-semibold leading-6 text-ink">—</dd>
+								</div>
+								<div class="border border-line-soft bg-raised p-3">
+									<dt class="text-xs leading-4 text-muted">На тиждень</dt>
+									<dd data-pt="weekly" class="mt-1 text-lg font-semibold leading-6 text-ink">—</dd>
+								</div>
+							</dl>
+
+							<!-- Прогрес (якщо вже почав) -->
+							<div data-pt="progress-row" class="hidden flex-col gap-2">
+								<div class="flex justify-between text-sm leading-5"><span class="text-muted">Вже пройдено</span><span data-pt="progress-label" class="font-semibold text-accent-bright">0%</span></div>
+								<div class="h-2 w-full bg-track" role="progressbar" aria-label="Вже пройдено" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-pt="progress-bar">
+									<div data-pt="progress-fill" class="h-full w-0 bg-accent-bright transition-[width] duration-300"></div>
+								</div>
+							</div>
+
+							<!-- Підказка або попередження -->
+							<p data-pt="note" class="mt-auto border-l-2 border-brand bg-raised px-3 py-2 text-sm leading-5 text-subtle">Порахуємо, щойно заповниш поля.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ===== Підвал ===== -->
+	<footer class="border-t border-line bg-chrome">
+		<div class="mx-auto flex w-full max-w-[1248px] flex-col gap-8 px-6 py-10">
+			<div class="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+				<div class="flex flex-col items-start gap-4">
+					<a href="index.html" aria-label="NextGame — на головну" class="inline-flex min-h-11 items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">
+						<img src="assets/images/logo-icon.svg" alt="" width="48" height="28" class="h-7 w-auto"><span class="text-xl font-bold leading-[29px] text-brand sm:text-2xl">NextGame</span>
+					</a>
+					<p class="text-base leading-6 text-muted">Сервіс автоматичного підбору відеоігор під твій контекст, час та бюджет.</p>
+				</div>
+				<nav aria-labelledby="footer-stores" class="flex flex-col gap-4">
+					<h2 id="footer-stores" class="text-base font-semibold leading-[19px] text-ink">Цифрові магазини</h2>
+					<ul class="flex flex-col text-sm leading-[21px] md:gap-3">
+						<li><a href="https://store.steampowered.com/" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Steam</a></li>
+						<li><a href="https://store.playstation.com/" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">PlayStation Store</a></li>
+						<li><a href="https://www.xbox.com/games/store" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Xbox Store</a></li>
+						<li><a href="https://store.epicgames.com/" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Epic Games Store</a></li>
+					</ul>
+				</nav>
+				<nav aria-labelledby="footer-docs" class="flex flex-col gap-4">
+					<h2 id="footer-docs" class="text-base font-semibold leading-[19px] text-ink">Документи &amp; Контакти</h2>
+					<ul class="flex flex-col text-sm leading-[21px] md:gap-3">
+						<li><a href="#" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Privacy Policy</a></li>
+						<li><a href="#" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Terms of Service</a></li>
+						<li><a href="#" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Для рекламодавців</a></li>
+						<li><a href="mailto:support@nextgame.com" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">support@nextgame.com</a></li>
+					</ul>
+				</nav>
+			</div>
+			<div class="h-px bg-line"></div>
+			<p class="text-[13px] leading-5 text-muted">© 2026 NextGame. Усі права захищено. Дані про час проходження надані спільнотою HowLongToBeat.</p>
+		</div>
+	</footer>
+
+	<!-- ЛР10: JS плагінів через CDN — перед </body>, щоб не блокувати розбір HTML -->
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+	<script src="js/main.js"></script>
+	<!-- Ініціалізація плагінів (після самих бібліотек) -->
+	<script src="js/plugins.js"></script>
+	<!-- ЛР11: віджет «Коли я пройду гру?» (Vanilla JS) -->
+	<script src="js/widget.js"></script>
+</body>
+</html>
